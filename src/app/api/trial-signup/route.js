@@ -18,10 +18,19 @@ export async function POST(req) {
     const firstName = (body.firstName || '').trim();
     const email = (body.email || '').trim().toLowerCase();
     const password = body.password || '';
+    const waiverAccepted = Boolean(body.waiverAccepted);
+    const referralSource = (body.referralSource || '').trim().toUpperCase().slice(0, 40) || null;
 
     if (!firstName || !email || !password || password.length < 6) {
       return NextResponse.json(
         { error: 'Please provide your first name, a valid email, and a password (at least 6 characters).' },
+        { status: 400 }
+      );
+    }
+
+    if (!waiverAccepted) {
+      return NextResponse.json(
+        { error: 'You must accept the Health Clearance & Liability Waiver to create an account.' },
         { status: 400 }
       );
     }
@@ -42,6 +51,8 @@ export async function POST(req) {
       );
     }
 
+    const nowIso = new Date().toISOString();
+
     // Create confirmed trial user so they can sign in immediately with zero email delay
     const { data, error: createError } = await supabaseAdmin.auth.admin.createUser({
       email,
@@ -52,7 +63,11 @@ export async function POST(req) {
         full_name: firstName,
         is_trial_user: true,
         full_access: false,
-        trial_started_at: new Date().toISOString(),
+        trial_started_at: nowIso,
+        waiver_accepted: true,
+        waiver_accepted_at: nowIso,
+        waiver_version: '2026-v1',
+        ...(referralSource ? { referral_source: referralSource } : {}),
       },
     });
 

@@ -49,6 +49,8 @@ export async function POST(request) {
       });
     }
 
+    const referralSource = user.user_metadata?.referral_source || '';
+
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       payment_method_types: ['card'],
@@ -59,9 +61,15 @@ export async function POST(request) {
         },
       ],
       mode: 'subscription',
+      allow_promotion_codes: true,
       success_url: `${origin}/ongoing?success=true`,
       cancel_url: `${origin}/ongoing?canceled=true`,
       client_reference_id: user.id, // Very important for webhook mapping
+      metadata: {
+        purchase_type: 'ongoing_membership',
+        supabase_user_id: user.id,
+        ...(referralSource ? { referral_source: referralSource } : {}),
+      },
     });
 
     return NextResponse.json({ url: session.url });

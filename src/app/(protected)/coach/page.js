@@ -521,6 +521,14 @@ export default function CoachPortalPage() {
                     >
                       {m.hasFullAccess ? 'Full Access' : '7-Day Trial'}
                     </span>
+                    {m.referralSource && (
+                      <span
+                        className={styles.badgeCustom}
+                        style={{ backgroundColor: '#e0f2fe', color: '#0369a1' }}
+                      >
+                        🏷️ {m.referralSource}
+                      </span>
+                    )}
                     {m.customizedWeeks?.length > 0 && (
                       <span className={styles.badgeCustom}>
                         ✨ {m.customizedWeeks.length} wk
@@ -556,6 +564,25 @@ export default function CoachPortalPage() {
                     ? 'Full 12-Week Program Access'
                     : `7-Day Free Trial (${selectedMember.daysRemaining} days left)`}
                 </strong>
+                {selectedMember.referralSource && (
+                  <>
+                    {' '}
+                    • Partner Referral:{' '}
+                    <strong>🏷️ {selectedMember.referralSource}</strong>
+                  </>
+                )}
+                {selectedMember.waiverAcceptedAt && (
+                  <>
+                    {' '}
+                    • Waiver:{' '}
+                    <strong>
+                      ✓ Signed{' '}
+                      {new Date(
+                        selectedMember.waiverAcceptedAt
+                      ).toLocaleDateString()}
+                    </strong>
+                  </>
+                )}
                 {selectedMember.customizedWeeks?.length > 0 && (
                   <>
                     {' '}

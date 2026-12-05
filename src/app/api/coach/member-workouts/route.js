@@ -58,6 +58,8 @@ function formatMemberSummary(u, customWorkoutsOverride = null) {
     isSubscribed: meta.subscription_status === 'active',
     defaultTrack: meta.default_workout_track || 'free_weights',
     trackMode: meta.workout_track_mode || 'both',
+    referralSource: meta.referral_source || null,
+    waiverAcceptedAt: meta.waiver_accepted_at || null,
     customizedWeeks,
   };
 }

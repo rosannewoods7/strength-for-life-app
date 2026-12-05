@@ -26,6 +26,19 @@ export async function POST(request) {
       user = data?.user || null;
     }
 
+    let bodyReferral = null;
+    try {
+      const body = await request.json();
+      if (body?.referralSource) {
+        bodyReferral = String(body.referralSource).trim().toUpperCase().slice(0, 40);
+      }
+    } catch {
+      // empty body is fine
+    }
+
+    const referralSource =
+      user?.user_metadata?.referral_source || bodyReferral || '';
+
     const origin =
       request.headers.get('origin') ||
       process.env.NEXT_PUBLIC_SITE_URL ||
@@ -38,6 +51,7 @@ export async function POST(request) {
         email: user.email,
         metadata: {
           supabase_user_id: user.id,
+          ...(referralSource ? { referral_source: referralSource } : {}),
         },
       });
       customerId = customer.id;
@@ -65,6 +79,7 @@ export async function POST(request) {
       metadata: {
         purchase_type: 'full_program_12_week',
         supabase_user_id: user?.id || '',
+        ...(referralSource ? { referral_source: referralSource } : {}),
       },
     };
 
