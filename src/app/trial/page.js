@@ -135,7 +135,7 @@ export default function TrialSignupPage() {
           <span className={styles.trialBadge}>7-DAY FREE APP TRIAL • NO CARD REQUIRED</span>
           {isMnpRef && (
             <div className={styles.partnerBanner}>
-              🏋️ Welcome, MNP Member! Includes our Gym Machines &amp; Free Weights tracks. Use code <strong>MNP</strong> at upgrade checkout if applicable.
+              🏋️ Welcome, MNP Member! Use code <strong>MNP</strong> when you upgrade to receive 10% off.
             </div>
           )}
           <h1>Experience Strength for Life Free for 7 Days</h1>
