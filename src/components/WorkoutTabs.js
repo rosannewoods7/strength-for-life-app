@@ -113,18 +113,13 @@ export default function WorkoutTabs({
             <button
               type="button"
               className={`${styles.trackPill} ${
-                selectedTrack === 'free_weights' ||
-                (weekNumber <= 12 && selectedTrack === 'home')
-                  ? styles.trackPillActive
-                  : ''
+                selectedTrack === 'free_weights' ? styles.trackPillActive : ''
               }`}
               onClick={() => handleTrackSwitch('free_weights')}
             >
-              {weekNumber >= 13
-                ? '🏋️ Gym Free Weights & Cables'
-                : '🏋️🏠 Dumbbells & Free Weights (Home or Gym)'}
+              🏋️ Gym Free Weights &amp; Cables
             </button>
-            {weekNumber >= 13 && resolvedHomeWorkouts?.length > 0 && (
+            {resolvedHomeWorkouts?.length > 0 && (
               <button
                 type="button"
                 className={`${styles.trackPill} ${
@@ -179,7 +174,7 @@ export default function WorkoutTabs({
                   ⚙️ Machine-Based Track (Straight Sets A, B, C...)
                 </span>
               )}
-              {selectedTrack === 'home' && weekNumber >= 13 && (
+              {selectedTrack === 'home' && (
                 <span className={styles.homeModeBadge}>
                   🏠 Home Track (Dumbbells &amp; Bench Only)
                 </span>
@@ -245,7 +240,7 @@ export default function WorkoutTabs({
             </div>
           )}
 
-          {selectedTrack === 'home' && weekNumber >= 13 && (
+          {selectedTrack === 'home' && (
             <div className={styles.homeTrackNotice}>
               <strong>🏠 Home Workout Version:</strong> All exercises in this track use only <strong>dumbbells and a bench</strong> — no cable machines, leg press, or cardio machines required.
             </div>

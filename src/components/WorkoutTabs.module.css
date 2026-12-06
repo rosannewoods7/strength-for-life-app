@@ -329,13 +329,13 @@
 
   .trackTogglePills {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0.4rem;
   }
 
   .trackPill {
-    padding: 0.45rem 0.4rem;
-    font-size: 0.78rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.82rem;
     text-align: center;
   }
 

@@ -56,6 +56,11 @@ export const EXERCISE_VIDEO_LIBRARY = [
   { name: 'Vertical Overhead Power Progression', videoUrl: 'https://player.vimeo.com/video/1248974463' },
   { name: 'Lateral / Multidirectional Power Progression', videoUrl: 'https://player.vimeo.com/video/1248982623' },
   { name: 'Rotational Power Progression', videoUrl: 'https://player.vimeo.com/video/1248982626' },
+  { name: 'DB Bicep Curl', videoUrl: '' },
+  { name: 'DB Hammer Curl', videoUrl: '' },
+  { name: 'Cable Rope Tricep Pushdown', videoUrl: '' },
+  { name: 'Overhead DB Tricep Extension', videoUrl: '' },
+  { name: 'DB Lateral Raise', videoUrl: '' },
   { name: 'Seated Leg Press Machine', videoUrl: '' },
   { name: 'Seated Chest Press Machine', videoUrl: '' },
   { name: 'Seated Leg Curl Machine', videoUrl: '' },
@@ -379,9 +384,90 @@ export const getHomeWorkoutsForWeek = (weekNumber, customHomeWorkouts = null) =>
     );
   }
 
-  // Months 1-3 are already 100% home-friendly (Dumbbells & Bench/Floor)
+  // ---------------------------------------------------------
+  // MONTHS 1-3 (WEEKS 1-12) — HOME TRACK (DUMBBELLS & BENCH)
+  // Full-body 9-10 exercise workouts with Phase 1 -> 2 -> 3 progression
+  // ---------------------------------------------------------
   if (weekNumber <= 12) {
-    return getWorkoutsForWeek(weekNumber, null);
+    const phaseNum = weekNumber <= 4 ? 1 : weekNumber <= 8 ? 2 : 3;
+    const primarySets = weekNumber <= 2 ? '2-3' : phaseNum === 3 ? '3-4' : '3';
+    const accSets = weekNumber <= 2 ? '2-3' : '3';
+    const mainReps = phaseNum === 1 ? '12-15' : phaseNum === 2 ? '8-12' : '6-8';
+    const accReps = phaseNum === 1 ? '12-15' : '10-12';
+    const rpe = phaseNum === 1 ? 'RPE 7' : phaseNum === 2 ? 'RPE 7-8' : 'RPE 8';
+
+    return [
+      {
+        id: 'A',
+        title: 'Workout A: Full Body — Squat, Push, Pull & Triceps (Home)',
+        exercises: [
+          phaseNum === 1
+            ? { name: 'Goblet Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Drive through mid-foot, chest tall.`, videoUrl: 'https://player.vimeo.com/video/1200233550' }
+            : { name: phaseNum === 3 ? 'DB Front Squat (3-Sec Lower)' : 'DB Front Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Hold dumbbells at shoulders, elbows high.`, videoUrl: 'https://player.vimeo.com/video/1246920977', secondaryVideoUrl: 'https://player.vimeo.com/video/1200233550' },
+          phaseNum === 1
+            ? { name: 'Push-Up or DB Flat Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Tuck elbows ~45 degrees.`, videoUrl: 'https://player.vimeo.com/video/1200240565', secondaryVideoUrl: 'https://player.vimeo.com/video/1246944078' }
+            : { name: 'DB Flat Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Controlled descent, strong press.`, videoUrl: 'https://player.vimeo.com/video/1246944078' },
+          { name: 'Bench-Supported One-Arm DB Row', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. Hand & knee on bench, pull elbow toward hip.`, videoUrl: 'https://player.vimeo.com/video/1200241458' },
+          { name: 'DB Romanian Deadlift', sets: primarySets, reps: mainReps, notes: `${rpe}. Hinge at hips, keep dumbbells close to legs.`, videoUrl: 'https://player.vimeo.com/video/1200235000' },
+          phaseNum === 3
+            ? { name: 'Bulgarian Split Squat (Rear Foot on Bench)', sets: accSets, reps: `${mainReps}/side`, notes: `${rpe}. Controlled lower, drive through front heel.`, videoUrl: 'https://player.vimeo.com/video/1246926982' }
+            : { name: 'DB Reverse Lunge', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Step back softly, torso tall.`, videoUrl: 'https://player.vimeo.com/video/1246920973' },
+          { name: 'DB Overhead Shoulder Press', sets: accSets, reps: mainReps, notes: `${rpe}. Keep ribs tucked and core braced.`, videoUrl: 'https://player.vimeo.com/video/1200241899' },
+          { name: 'Dumbbell Pullover on Bench', sets: accSets, reps: accReps, notes: `${rpe}. Slow eccentric overhead stretch for lats.`, videoUrl: 'https://player.vimeo.com/video/1200242299' },
+          { name: 'Overhead DB Tricep Extension', sets: accSets, reps: accReps, notes: `${rpe}. Keep elbows tucked close to ears, full controlled extension.` },
+          { name: "Farmer's Carry", sets: accSets, reps: phaseNum === 1 ? '30-45 Sec' : '45-60 Sec', notes: 'Heavy dumbbells, shoulders packed, walk tall.', videoUrl: 'https://player.vimeo.com/video/1200235585' },
+          { name: 'Plank Shoulder Taps (or Band Pallof Press)', sets: accSets, reps: '10-12/side', notes: 'Keep hips completely square and braced.', videoUrl: 'https://player.vimeo.com/video/1199963557', secondaryVideoUrl: 'https://player.vimeo.com/video/1246923135' },
+        ],
+      },
+      {
+        id: 'B',
+        title: 'Workout B: Full Body — Hinge, Incline, Glutes & Biceps (Home)',
+        exercises: [
+          phaseNum === 1
+            ? { name: 'DB Romanian Deadlift', sets: primarySets, reps: mainReps, notes: `${rpe}. Hinge hips back, feel hamstring stretch.`, videoUrl: 'https://player.vimeo.com/video/1200235000' }
+            : { name: 'Heavy DB Suitcase Deadlift', sets: primarySets, reps: mainReps, notes: `${rpe}. Dumbbells at sides, brace core and drive floor away.`, videoUrl: 'https://player.vimeo.com/video/1200235000' },
+          { name: 'Incline DB Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Set bench to 30° incline (or flat if using flat bench).`, videoUrl: 'https://player.vimeo.com/video/1246920974', secondaryVideoUrl: 'https://player.vimeo.com/video/1246944078' },
+          { name: 'Dumbbell Pullover on Bench', sets: primarySets, reps: mainReps, notes: `${rpe}. Stretch lats overhead and pull smoothly over chest.`, videoUrl: 'https://player.vimeo.com/video/1200242299' },
+          phaseNum === 2
+            ? { name: 'Step-Up + Knee Drive', sets: primarySets, reps: `${accReps}/side`, notes: `${rpe}. Drive cleanly onto bench and control descent.`, videoUrl: 'https://player.vimeo.com/video/1246920966' }
+            : { name: 'Weighted DB Bench Step-Up', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. 3-second negative descent.`, videoUrl: 'https://player.vimeo.com/video/1200628797' },
+          { name: 'Supported Single-Arm DB Row', sets: accSets, reps: `${mainReps}/side`, notes: `${rpe}. Pause 1 second at the top.`, videoUrl: 'https://player.vimeo.com/video/1200241458' },
+          phaseNum === 1
+            ? { name: 'Weighted Glute Bridge', sets: accSets, reps: accReps, notes: `${rpe}. Squeeze glutes hard for 1 second at the top.`, videoUrl: 'https://player.vimeo.com/video/1200236672' }
+            : { name: 'Bench DB Hip Thrust', sets: accSets, reps: mainReps, notes: `${rpe}. Upper back against bench edge, dumbbell across hips.`, videoUrl: 'https://player.vimeo.com/video/1246920971', secondaryVideoUrl: 'https://player.vimeo.com/video/1200236672' },
+          { name: 'Band Face Pull (or Bent-Over Rear Delt Fly)', sets: accSets, reps: accReps, notes: `${rpe}. Target upper back and posture.`, videoUrl: 'https://player.vimeo.com/video/1200243512' },
+          phaseNum === 3
+            ? { name: 'DB Hammer Curl', sets: accSets, reps: accReps, notes: `${rpe}. Neutral (thumbs-up) grip, keep elbows pinned to sides.` }
+            : { name: 'DB Bicep Curl', sets: accSets, reps: accReps, notes: `${rpe}. Palms up, smooth curl without swinging torso.` },
+          { name: 'Suitcase Carry', sets: accSets, reps: '30-45 Sec/side', notes: 'Hold 1 heavy DB at side; stay upright without leaning.', videoUrl: 'https://player.vimeo.com/video/1246920970' },
+          phaseNum === 1
+            ? { name: 'Dead Bug', sets: accSets, reps: '10-12/side', notes: 'Keep lower back glued flat to the floor.', videoUrl: 'https://player.vimeo.com/video/1199964415' }
+            : { name: 'DB Dead Bug with Pullover', sets: accSets, reps: '8-10/side', notes: 'Hold light DB overhead as opposite leg extends.', videoUrl: 'https://player.vimeo.com/video/1246920978' },
+        ],
+      },
+      {
+        id: 'C',
+        title: 'Workout C: Full Body — Multi-Planar, Shoulders & Arms (Home)',
+        exercises: [
+          { name: 'DB Sumo Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Wide stance, toes turned slightly out, knees track over toes.`, videoUrl: 'https://player.vimeo.com/video/1200628467' },
+          phaseNum === 1
+            ? { name: 'Low-to-High Band Press (or DB Chest Press)', sets: primarySets, reps: mainReps, notes: `${rpe}. Press smoothly with braced core.`, videoUrl: 'https://player.vimeo.com/video/1200243786', secondaryVideoUrl: 'https://player.vimeo.com/video/1246944078' }
+            : { name: 'Incline DB Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Full controlled range of motion.`, videoUrl: 'https://player.vimeo.com/video/1246920974' },
+          { name: 'Bench-Supported One-Arm DB Row', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. Pull elbow back toward hip pocket.`, videoUrl: 'https://player.vimeo.com/video/1200241458' },
+          { name: 'Single-Leg DB Romanian Deadlift', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Body moves like a seesaw; use bench lightly for balance if needed.`, videoUrl: 'https://player.vimeo.com/video/1200236229' },
+          { name: 'DB Lateral Lunge', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Sit back into outside hip while keeping trailing leg straight.`, videoUrl: 'https://player.vimeo.com/video/1246928840' },
+          { name: 'Dumbbell Pullover (or Band Lat Pulldown)', sets: accSets, reps: accReps, notes: `${rpe}. Focus on lat engagement.`, videoUrl: 'https://player.vimeo.com/video/1200242299', secondaryVideoUrl: 'https://player.vimeo.com/video/1246920957' },
+          { name: 'DB Lateral Raise', sets: accSets, reps: '12-15', notes: `${rpe}. Soft bend in elbows, raise DBs to shoulder height with control.` },
+          phaseNum === 1
+            ? { name: 'DB Hammer Curl', sets: accSets, reps: accReps, notes: `${rpe}. Thumbs-up grip, controlled lower.` }
+            : { name: 'Overhead DB Tricep Extension', sets: accSets, reps: accReps, notes: `${rpe}. Full stretch behind head, smooth lockout.` },
+          { name: 'DB Front-Rack Carry', sets: accSets, reps: '30-45 Sec', notes: 'Hold dumbbells cleanly at shoulders, brace abs and walk tall.', videoUrl: 'https://player.vimeo.com/video/1246934103' },
+          phaseNum === 3
+            ? { name: 'Supine Weighted 90° Toe Touches', sets: accSets, reps: '12-15', notes: 'Control torso curl up toward toes.', videoUrl: 'https://player.vimeo.com/video/1199965056' }
+            : { name: 'Weighted Russian Twists', sets: accSets, reps: '10-12/side', notes: 'Rotate through ribcage and core, not just arms.', videoUrl: 'https://player.vimeo.com/video/1199965229' },
+        ],
+      },
+    ];
   }
 
   // ---------------------------------------------------------
@@ -600,57 +686,108 @@ export const getWorkoutsForWeek = (weekNumber, customWorkouts = null) => {
   }
 
   // ---------------------------------------------------------
-  // MONTHS 1-3 (WEEKS 1-12)
+  // MONTHS 1-3 (WEEKS 1-12) — GYM FREE WEIGHTS & CABLES TRACK
+  // Full-body 10-exercise workouts with Phase 1 -> 2 -> 3 progression
   // ---------------------------------------------------------
   if (weekNumber <= 12) {
-    const phaseNum = weekNumber <= 4 ? 1 : (weekNumber <= 8 ? 2 : 3);
-    
-    const getReps = () => {
-      if (phaseNum === 1) return '12-15';
-      if (phaseNum === 2) return '8-12';
-      return '6-8';
-    };
+    const phaseNum = weekNumber <= 4 ? 1 : weekNumber <= 8 ? 2 : 3;
+    const primarySets = weekNumber <= 2 ? '2-3' : phaseNum === 3 ? '3-4' : '3';
+    const accSets = weekNumber <= 2 ? '2-3' : '3';
+    const mainReps = phaseNum === 1 ? '12-15' : phaseNum === 2 ? '8-12' : '6-8';
+    const accReps = phaseNum === 1 ? '12-15' : '10-12';
+    const rpe = phaseNum === 1 ? 'RPE 7' : phaseNum === 2 ? 'RPE 7-8' : 'RPE 8';
 
     return [
       {
         id: 'A',
-        title: 'Workout A: The Foundational Reset',
+        title: 'Workout A: Full Body — Squat, Push, Pull & Triceps',
         exercises: [
-          { name: 'Goblet Squat', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'RPE 7-8. Drive through mid-foot.', videoUrl: 'https://player.vimeo.com/video/1200233550' },
-          { name: 'Romanian Deadlift', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Hinge at hips, soft knees.', videoUrl: 'https://player.vimeo.com/video/1200235000' },
-          { name: 'Push-Up or Chest Press', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Tuck elbows 45 degrees.', videoUrl: 'https://player.vimeo.com/video/1200240565' },
-          { name: 'One-Arm Row', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Pull elbow to hip.', videoUrl: 'https://player.vimeo.com/video/1200241458' },
-          { name: 'Farmer\'s Carry', sets: phaseNum === 1 ? 2 : 3, reps: phaseNum === 1 ? '30 Sec' : '60 Sec', notes: 'Heavy as possible, ribs tucked.', videoUrl: 'https://player.vimeo.com/video/1200235585' },
-          { name: 'Plank Shoulder Taps', sets: phaseNum === 1 ? 2 : 3, reps: '10-12/side', notes: 'Keep hips completely still.', videoUrl: 'https://player.vimeo.com/video/1199963557' },
-          { name: 'Cat-Cow Mobility', sets: 2, reps: '10', notes: 'Cool down and spinal flexion.', videoUrl: 'https://player.vimeo.com/video/1199964093' }
-        ]
+          phaseNum === 1
+            ? { name: 'Goblet Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Drive through mid-foot, chest tall.`, videoUrl: 'https://player.vimeo.com/video/1200233550' }
+            : { name: phaseNum === 3 ? 'DB Front Squat (3-Sec Lower)' : 'DB Front Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Hold dumbbells at shoulders, elbows high.`, videoUrl: 'https://player.vimeo.com/video/1246920977', secondaryVideoUrl: 'https://player.vimeo.com/video/1200233550' },
+          phaseNum === 1
+            ? { name: 'Push-Up or DB Flat Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Tuck elbows ~45 degrees.`, videoUrl: 'https://player.vimeo.com/video/1200240565', secondaryVideoUrl: 'https://player.vimeo.com/video/1246944078' }
+            : { name: 'DB Flat Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Controlled descent, strong press.`, videoUrl: 'https://player.vimeo.com/video/1246944078' },
+          phaseNum === 2
+            ? { name: 'Single-Arm Cable Row', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. Pull handle to lower ribs, resist torso rotation.`, videoUrl: 'https://player.vimeo.com/video/1246932766' }
+            : { name: 'Seated Cable Row', sets: primarySets, reps: mainReps, notes: `${rpe}. Sit tall, squeeze shoulder blades together.`, videoUrl: 'https://player.vimeo.com/video/1246920967' },
+          phaseNum === 3
+            ? { name: 'Trap-Bar Deadlift (or Heavy DB RDL)', sets: primarySets, reps: mainReps, notes: `${rpe}. Brace core, drive floor away.`, videoUrl: 'https://player.vimeo.com/video/1246920965', secondaryVideoUrl: 'https://player.vimeo.com/video/1200235000' }
+            : { name: 'DB Romanian Deadlift', sets: primarySets, reps: mainReps, notes: `${rpe}. Hinge at hips, soft knees, keep DBs close to thighs.`, videoUrl: 'https://player.vimeo.com/video/1200235000' },
+          phaseNum === 3
+            ? { name: 'Bulgarian Split Squat (Rear-Foot Elevated)', sets: accSets, reps: `${mainReps}/side`, notes: `${rpe}. Controlled lower, drive through front heel.`, videoUrl: 'https://player.vimeo.com/video/1246926982' }
+            : { name: 'Reverse Lunge', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Step back softly, torso tall.`, videoUrl: 'https://player.vimeo.com/video/1246920973' },
+          { name: 'DB Overhead Shoulder Press', sets: accSets, reps: mainReps, notes: `${rpe}. Keep core braced and ribs tucked.`, videoUrl: 'https://player.vimeo.com/video/1200241899' },
+          phaseNum === 2
+            ? { name: 'Half-Kneeling Single-Arm Cable Pulldown', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Drive elbow down toward hip.`, videoUrl: 'https://player.vimeo.com/video/1246920975' }
+            : { name: 'Cable Lat Pulldown (or Band Lat Pulldown)', sets: accSets, reps: accReps, notes: `${rpe}. Pull bar to upper chest, elbows down and back.`, videoUrl: 'https://player.vimeo.com/video/1246920969', secondaryVideoUrl: 'https://player.vimeo.com/video/1246920957' },
+          phaseNum === 3
+            ? { name: 'Overhead DB Tricep Extension', sets: accSets, reps: accReps, notes: `${rpe}. Keep elbows tucked close to ears, full controlled extension.` }
+            : { name: 'Cable Rope Tricep Pushdown', sets: accSets, reps: accReps, notes: `${rpe}. Pin elbows at sides, spread rope cleanly at the bottom.` },
+          { name: "Farmer's Carry", sets: accSets, reps: phaseNum === 1 ? '30-45 Sec' : '45-60 Sec', notes: 'Heavy as possible, shoulders packed, ribs tucked.', videoUrl: 'https://player.vimeo.com/video/1200235585' },
+          phaseNum === 1
+            ? { name: 'Plank Shoulder Taps', sets: accSets, reps: '10-12/side', notes: 'Keep hips completely still.', videoUrl: 'https://player.vimeo.com/video/1199963557' }
+            : { name: 'Cable Pallof Press', sets: accSets, reps: '10-12/side', notes: 'Stand tall, press straight out and resist rotation.', videoUrl: 'https://player.vimeo.com/video/1246920968', secondaryVideoUrl: 'https://player.vimeo.com/video/1246923135' },
+        ],
       },
       {
         id: 'B',
-        title: 'Workout B: Structural Balance',
+        title: 'Workout B: Full Body — Hinge, Incline, Glutes & Biceps',
         exercises: [
-          { name: 'Weighted Step-Up', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: '3-second negative descent.', videoUrl: 'https://player.vimeo.com/video/1200628797' },
-          { name: 'Overhead Shoulder Press', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Keep core braced, ribs down.', videoUrl: 'https://player.vimeo.com/video/1200241899' },
-          { name: 'Dumbbell Pullover', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Slow negative, stretch the lats.', videoUrl: 'https://player.vimeo.com/video/1200242299' },
-          { name: 'Weighted Glute Bridge', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Squeeze glutes at the top.', videoUrl: 'https://player.vimeo.com/video/1200236672' },
-          { name: 'Dead Bug', sets: phaseNum === 1 ? 2 : 3, reps: '10-15/side', notes: 'Lower back glued to floor.', videoUrl: 'https://player.vimeo.com/video/1199964415' },
-          { name: 'Supine Weighted 90 Degree Toe Touches', sets: phaseNum === 1 ? 2 : 3, reps: '12-15', notes: 'Crunch up to touch toes, legs straight.', videoUrl: 'https://player.vimeo.com/video/1199965056' },
-          { name: '90/90 Hip Stretch', sets: 2, reps: '60 Sec/side', notes: 'Hip mobility finisher.', videoUrl: 'https://player.vimeo.com/video/1200629533' }
-        ]
+          phaseNum === 1
+            ? { name: 'Cable Pull-Through (or Band Pull-Through)', sets: primarySets, reps: mainReps, notes: `${rpe}. Hinge deeply at hips and snap glutes through at top.`, videoUrl: 'https://player.vimeo.com/video/1246920972', secondaryVideoUrl: 'https://player.vimeo.com/video/1246923400' }
+            : { name: 'Trap-Bar Deadlift (or DB Deadlift)', sets: primarySets, reps: mainReps, notes: `${rpe}. Brace core, drive smoothly through mid-foot.`, videoUrl: 'https://player.vimeo.com/video/1246920965' },
+          { name: 'Incline DB Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Controlled stretch, strong press at 30° incline.`, videoUrl: 'https://player.vimeo.com/video/1246920974' },
+          phaseNum === 1
+            ? { name: 'Dumbbell Pullover', sets: primarySets, reps: mainReps, notes: `${rpe}. Slow negative, stretch the lats.`, videoUrl: 'https://player.vimeo.com/video/1200242299' }
+            : phaseNum === 2
+            ? { name: 'Straight-Arm Cable Pulldown', sets: primarySets, reps: accReps, notes: `${rpe}. Keep arms straight, sweep bar down to thighs using lats.`, videoUrl: 'https://player.vimeo.com/video/1246935268' }
+            : { name: 'Half-Kneeling Single-Arm Cable Pulldown', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. Drive elbow down toward hip.`, videoUrl: 'https://player.vimeo.com/video/1246920975' },
+          phaseNum === 2
+            ? { name: 'Step-Up + Knee Drive', sets: primarySets, reps: `${accReps}/side`, notes: `${rpe}. Crisp drive up, controlled 3-second lower.`, videoUrl: 'https://player.vimeo.com/video/1246920966' }
+            : { name: 'Weighted Step-Up', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. 3-second negative descent.`, videoUrl: 'https://player.vimeo.com/video/1200628797' },
+          { name: 'Supported Single-Arm DB Row', sets: accSets, reps: `${mainReps}/side`, notes: `${rpe}. Pull elbow back to hip, pause 1 second at top.`, videoUrl: 'https://player.vimeo.com/video/1200241458' },
+          phaseNum === 1
+            ? { name: 'Weighted Glute Bridge', sets: accSets, reps: accReps, notes: `${rpe}. Squeeze glutes at the top.`, videoUrl: 'https://player.vimeo.com/video/1200236672' }
+            : { name: 'Hip Thrust', sets: accSets, reps: mainReps, notes: `${rpe}. Pause 1 second at full hip extension.`, videoUrl: 'https://player.vimeo.com/video/1246920971' },
+          { name: 'Cable or Band Face Pull', sets: accSets, reps: accReps, notes: `${rpe}. Pull rope toward forehead, finish in double bicep pose.`, videoUrl: 'https://player.vimeo.com/video/1200243512' },
+          phaseNum === 3
+            ? { name: 'DB Hammer Curl', sets: accSets, reps: accReps, notes: `${rpe}. Neutral (thumbs-up) grip, keep elbows pinned to sides.` }
+            : { name: 'DB Bicep Curl', sets: accSets, reps: accReps, notes: `${rpe}. Palms up, smooth curl without swinging torso.` },
+          { name: 'Suitcase Carry', sets: accSets, reps: '30-45 Sec/side', notes: 'Hold 1 heavy DB/KB; stay completely upright without leaning.', videoUrl: 'https://player.vimeo.com/video/1246920970' },
+          phaseNum === 1
+            ? { name: 'Dead Bug', sets: accSets, reps: '10-12/side', notes: 'Lower back glued flat to the floor.', videoUrl: 'https://player.vimeo.com/video/1199964415' }
+            : { name: 'DB Dead Bug with Pullover', sets: accSets, reps: '8-10/side', notes: 'Lower back pressed flat while extending opposite leg and DB.', videoUrl: 'https://player.vimeo.com/video/1246920978' },
+        ],
       },
       {
         id: 'C',
-        title: 'Workout C: Dynamic Strength',
+        title: 'Workout C: Full Body — Multi-Planar, Shoulders & Arms',
         exercises: [
-          { name: 'Sumo Squat', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Wide stance, knees track over toes.', videoUrl: 'https://player.vimeo.com/video/1200628467' },
-          { name: 'Single-Leg Deadlift', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Body like a seesaw.', videoUrl: 'https://player.vimeo.com/video/1200236229' },
-          { name: 'Low-to-High Band Press', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Rotate through hips.', videoUrl: 'https://player.vimeo.com/video/1200243786' },
-          { name: 'Face Pull', sets: phaseNum === 1 ? 2 : 3, reps: getReps(), notes: 'Double bicep pose at finish.', videoUrl: 'https://player.vimeo.com/video/1200243512' },
-          { name: 'Bird-Dog', sets: phaseNum === 1 ? 2 : 3, reps: '10-15/side', notes: 'Perfectly still torso.', videoUrl: 'https://player.vimeo.com/video/1199964747' },
-          { name: 'Weighted Russian Twists', sets: phaseNum === 1 ? 2 : 3, reps: '12-15/side', notes: 'Rotate through core, not just arms.', videoUrl: 'https://player.vimeo.com/video/1199965229' },
-          { name: 'Thoracic Rotations', sets: 2, reps: '8/side', notes: 'Upper back mobility finisher.', videoUrl: 'https://player.vimeo.com/video/1200629767' }
-        ]
-      }
+          { name: 'Sumo Squat', sets: primarySets, reps: mainReps, notes: `${rpe}. Wide stance, knees track over toes.`, videoUrl: 'https://player.vimeo.com/video/1200628467' },
+          phaseNum === 1
+            ? { name: 'Low-to-High Band Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Rotate smoothly through hips and press.`, videoUrl: 'https://player.vimeo.com/video/1200243786' }
+            : { name: 'Staggered-Stance Cable Chest Press', sets: primarySets, reps: mainReps, notes: `${rpe}. Split stance for core stability, press cleanly forward.`, videoUrl: 'https://player.vimeo.com/video/1246920964' },
+          phaseNum === 3
+            ? { name: 'Seated Cable Row', sets: primarySets, reps: mainReps, notes: `${rpe}. Pull to lower ribs and squeeze mid-back.`, videoUrl: 'https://player.vimeo.com/video/1246920967' }
+            : { name: 'Single-Arm Cable Row', sets: primarySets, reps: `${mainReps}/side`, notes: `${rpe}. Brace core, drive elbow straight back.`, videoUrl: 'https://player.vimeo.com/video/1246932766' },
+          { name: 'Single-Leg Romanian Deadlift', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Body moves like a seesaw, hips stay square.`, videoUrl: 'https://player.vimeo.com/video/1200236229' },
+          { name: 'Lateral Lunge', sets: accSets, reps: `${accReps}/side`, notes: `${rpe}. Sit back into outside hip while keeping trailing leg straight.`, videoUrl: 'https://player.vimeo.com/video/1246928840' },
+          phaseNum === 1
+            ? { name: 'Cable Lat Pulldown (or Band Lat Pulldown)', sets: accSets, reps: accReps, notes: `${rpe}. Smooth pull to upper chest.`, videoUrl: 'https://player.vimeo.com/video/1246920969', secondaryVideoUrl: 'https://player.vimeo.com/video/1246920957' }
+            : { name: 'Straight-Arm Cable Pulldown', sets: accSets, reps: accReps, notes: `${rpe}. Sweep bar to thighs with long arms.`, videoUrl: 'https://player.vimeo.com/video/1246935268' },
+          { name: 'DB Lateral Raise', sets: accSets, reps: '12-15', notes: `${rpe}. Soft bend in elbows, raise DBs to shoulder height with control.` },
+          phaseNum === 1
+            ? { name: 'DB Hammer Curl', sets: accSets, reps: accReps, notes: `${rpe}. Neutral grip, slow 3-second lower.` }
+            : { name: 'Overhead DB Tricep Extension', sets: accSets, reps: accReps, notes: `${rpe}. Keep elbows narrow, controlled stretch and press.` },
+          { name: 'DB/KB Front-Rack Carry', sets: accSets, reps: '30-45 Sec', notes: 'Hold weights cleanly at shoulders, brace abs and walk tall.', videoUrl: 'https://player.vimeo.com/video/1246934103' },
+          phaseNum === 1
+            ? { name: 'Weighted Russian Twists', sets: accSets, reps: '12-15/side', notes: 'Rotate through core and ribcage, not just arms.', videoUrl: 'https://player.vimeo.com/video/1199965229' }
+            : phaseNum === 2
+            ? { name: 'Cable Woodchop', sets: accSets, reps: '10-12/side', notes: 'Rotate smoothly through core and hips.', videoUrl: 'https://player.vimeo.com/video/1246920962', secondaryVideoUrl: 'https://player.vimeo.com/video/1246949944' }
+            : { name: 'Cable Anti-Rotation Hold', sets: accSets, reps: '20-30 Sec/side', notes: 'Brace core and hold cable handle steady in front of sternum.', videoUrl: 'https://player.vimeo.com/video/1246949254' },
+        ],
+      },
     ];
   }
 
