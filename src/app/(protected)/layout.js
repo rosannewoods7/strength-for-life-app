@@ -2,7 +2,6 @@ import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
 import styles from './layout.module.css';
 import { createClient } from '@/utils/supabase/server';
-import TawkIdentifier from '@/components/TawkIdentifier';
 import TrialStatusBanner from '@/components/TrialStatusBanner';
 import { getAccessStatus } from '@/lib/access';
 
@@ -13,7 +12,6 @@ export default async function DashboardLayout({ children }) {
 
   return (
     <div className={styles.layoutWrapper}>
-      <TawkIdentifier userEmail={user?.email} />
       <Sidebar />
       <main className={styles.mainContent}>
         <div className={styles.taglineBanner}>

@@ -48,7 +48,6 @@ export const viewport = {
 };
 
 import { Analytics } from '@vercel/analytics/react';
-import Chatbot from '@/components/Chatbot';
 import Script from 'next/script';
 
 export default function RootLayout({ children }) {
@@ -92,7 +91,6 @@ export default function RootLayout({ children }) {
           `}
         </Script>
         <Analytics />
-        <Chatbot />
       </body>
     </html>
   );
